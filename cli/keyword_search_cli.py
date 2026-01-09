@@ -23,8 +23,10 @@ def main() -> None:
         lower_case_title = movie["title"].lower()
         table = str.maketrans("", "", string.punctuation)
         cleaned_movie = lower_case_title.translate(table)
-        if args.query.lower() in cleaned_movie:
-           results.append(movie)
+        split_query = args.query.split(" ")
+        for query in split_query:
+            if query in cleaned_movie:
+                results.append(movie)
 
     match args.command:
         case "search":
