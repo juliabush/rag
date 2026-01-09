@@ -18,13 +18,17 @@ def main() -> None:
         data = json.load(file)
         movies = data["movies"]
 
+    with open("./data/stopwords.txt", "r") as file:
+        word_list = file.read().splitlines()
+
     results = []
     for movie in movies:
         lower_case_title = movie["title"].lower()
         table = str.maketrans("", "", string.punctuation)
         cleaned_movie = lower_case_title.translate(table)
         split_query = args.query.split(" ")
-        for query in split_query:
+        filtered_query = [word for word in split_query if word not in word_list]
+        for query in filtered_query:
             if query in cleaned_movie:
                 results.append(movie)
 
