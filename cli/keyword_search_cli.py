@@ -3,7 +3,9 @@
 import argparse
 import json
 import string
+from nltk.stem import PorterStemmer
 
+stemmer = PorterStemmer()
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Keyword Search CLI")
@@ -29,7 +31,8 @@ def main() -> None:
         split_query = args.query.split(" ")
         filtered_query = [word for word in split_query if word not in word_list]
         for query in filtered_query:
-            if query in cleaned_movie:
+            stemmed_query = stemmer.stem(str(query))
+            if stemmed_query in cleaned_movie:
                 results.append(movie)
 
     match args.command:
