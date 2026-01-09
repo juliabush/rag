@@ -2,7 +2,7 @@
 
 import argparse
 import json
-
+import string
 
 
 def main() -> None:
@@ -20,7 +20,10 @@ def main() -> None:
 
     results = []
     for movie in movies:
-        if args.query.lower() in movie["title"].lower():
+        lower_case_title = movie["title"].lower()
+        table = str.maketrans("", "", string.punctuation)
+        cleaned_movie = lower_case_title.translate(table)
+        if args.query.lower() in cleaned_movie:
            results.append(movie)
 
     match args.command:
