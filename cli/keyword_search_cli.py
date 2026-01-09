@@ -20,7 +20,7 @@ def main() -> None:
 
     results = []
     for movie in movies:
-        if args.query in movie["title"]:
+        if args.query.lower() in movie["title"].lower():
            results.append(movie)
 
     match args.command:
